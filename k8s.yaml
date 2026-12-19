@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: handbook
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: handbook}
+  template:
+    metadata:
+      labels: {app: handbook}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: handbook:demo
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: handbook
+spec:
+  selector: {app: handbook}
+  ports: [{port: 80, targetPort: 8000}]

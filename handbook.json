@@ -1,0 +1,6 @@
+[
+  {"id":"FIN-01","title":"Submit a travel expense","text":"Submit travel expense receipts in the finance portal within 14 days of returning."},
+  {"id":"IT-02","title":"Request production access","text":"Request production access through the service desk. Include a ticket ID and approval from the service owner."},
+  {"id":"IT-03","title":"Request VPN access","text":"Request VPN access through the identity portal after enrolling in multifactor authentication."},
+  {"id":"OPS-04","title":"Report a service outage","text":"Report a service outage in the incident channel with the affected region and start time."}
+]
