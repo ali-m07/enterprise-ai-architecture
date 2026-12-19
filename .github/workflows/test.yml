@@ -15,4 +15,4 @@ jobs:
       - run: docker build -t handbook:demo .
       - run: |
           docker run -d --read-only -p 127.0.0.1:8000:8000 handbook:demo
-          curl --retry 8 --retry-connrefused -fsS http://localhost:8000/health
+          curl --retry 8 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8000/health
